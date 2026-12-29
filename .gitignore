@@ -35,7 +35,6 @@ go.work.sum
 
 resource/*
 !resource/schema.sql
-!resource/config.yaml
 *.log
 
 .artifacts/

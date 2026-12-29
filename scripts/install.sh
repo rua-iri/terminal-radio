@@ -24,7 +24,6 @@ if [ -f /opt/terminal_radio/resource/radio_sources.sqlite ]; then
   EXCLUDE_DIRS=(
     --exclude='resource/radio_sources.sqlite'
     --exclude='logs/'
-    --exclude='resource/config.yaml'
   )
 
   sudo rsync -qav "${EXCLUDE_DIRS[@]}" . /opt/terminal_radio

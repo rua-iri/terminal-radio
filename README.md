@@ -14,12 +14,11 @@
 
 > **_NOTE:_** This program currently runs on **Linux only**, and only supports the Ubuntu/Debian, Arch & Fedora distributions
 
-
 ### Dependencies
 
 There are some dependencies that should be installed depending on your distribution.
 
-#### Debian / Ubuntu 
+#### Debian / Ubuntu
 
 ```bash
 apt install mpv
@@ -37,21 +36,19 @@ dnf install mpv
 pacman -Syu mpv rsync
 ```
 
-
 #### yt-dlp
 
-MPV can also be used to play streams from Youtube, but it requires the yt-dlp package to be installed 
+MPV can also be used to play streams from Youtube, but it requires the yt-dlp package to be installed
 
 ```bash
 pip3 install yt-dlp
 ```
 
-or 
+or
 
 ```bash
 pipx install yt-dlp
 ```
-
 
 ### Download the Zipped Package
 
@@ -67,9 +64,6 @@ Then run the installation script.
 terminal_radio
 ```
 
-
-
-
 ### Install Development Mode
 
 ```bash
@@ -81,8 +75,6 @@ cd terminal-radio
 
 terminal_radio
 ```
-
-
 
 ## Add New Stations
 
@@ -118,17 +110,11 @@ cp resource/radio_sources.sqlite /opt/terminal_radio/resource/radio_sources.sqli
 
 ### Change Image Display Type
 
-By default the config file specifes that the application should display images in the sixel format.
+Images are displayed in the sixel format.
 
 There is an issue that many terminals do not yet support the sixel format, and so will not display anything when the image is rendered.
 
 More information can be found about this [here](https://www.arewesixelyet.com/).
-
-In order to change the image format so that it will display on all terminals, change the configuration file (`resource/config.yaml`) as follows.
-
-```yaml
-USE_SIXEL: false
-```
 
 If you would like to check whether your terminal supports sixel images, then run the following.
 
@@ -136,7 +122,7 @@ If you would like to check whether your terminal supports sixel images, then run
 ./scripts/autodetect_sixel.sh
 ```
 
-If no error messages are shown, then your terminal supports them and no changes to the config need to be made.
+If no error messages are shown and the script exits with a 0 exit code, then your terminal supports them.
 
 ## Troubleshooting
 
@@ -213,7 +199,7 @@ To uninstall the application simply run the following.
 
 ## Screenshots
 
-|                                         Station Selection                                         |                                          Playing                                          |
+|                                     Station Selection                                     |                                          Playing                                          |
 | :---------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------: |
 | ![image](https://github.com/user-attachments/assets/bbaebef8-7f20-4d13-b7dd-b63b8d393098) | ![image](https://github.com/user-attachments/assets/c53b53d6-51f2-45f3-a99f-f4cc1f06ffa7) |
 |                                     Update Selection                                      |                                       Update Input                                        |
