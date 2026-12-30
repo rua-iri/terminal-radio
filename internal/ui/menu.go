@@ -66,7 +66,7 @@ func (m menuModel) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 		return m, nil
 
 	case tea.KeyMsg:
-		switch keypress := msg.String(); keypress {
+		switch keypress := strings.ToLower(msg.String()); keypress {
 		case "q", "ctrl+c":
 			m.quitting = true
 			return m, tea.Quit

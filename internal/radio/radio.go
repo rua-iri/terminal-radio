@@ -10,6 +10,7 @@ import (
 	"net/http"
 	"os"
 	"os/exec"
+	"unicode"
 
 	"github.com/charmbracelet/x/term"
 	"github.com/mattn/go-sixel"
@@ -74,6 +75,25 @@ func displayImageSixel(imageUrl string) {
 
 }
 
+type playbackAction int
+
+const (
+	playbackActionNone playbackAction = iota
+	playbackActionQuit
+	playbackActionRefresh
+)
+
+func parsePlaybackInput(r rune) playbackAction {
+	switch unicode.ToLower(r) {
+	case 'q':
+		return playbackActionQuit
+	case 'r':
+		return playbackActionRefresh
+	default:
+		return playbackActionNone
+	}
+}
+
 func playRadio() {
 	allStations := database.GetAllStations()
 
@@ -134,16 +154,15 @@ func playRadio() {
 	// iterate until user has quit the stream
 	for {
 		r, err := tty.ReadRune()
-		var userInput string = string(r)
-
 		if err != nil {
 			log.Fatal(err)
 		}
 
-		if userInput == "q" {
+		action := parsePlaybackInput(r)
+		if action == playbackActionQuit {
 			cmd.Process.Kill()
 			break
-		} else if userInput == "r" {
+		} else if action == playbackActionRefresh {
 			cmd.Process.Kill()
 			cmd = exec.Command("mpv", selectedStation.URL, "--no-video")
 			cmd.Start()
